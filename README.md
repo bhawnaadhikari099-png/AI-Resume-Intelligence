@@ -1,94 +1,59 @@
 # AI Resume Intelligence
 
-An AI-powered resume parsing and analysis tool that extracts structured information from PDF resumes and provides actionable feedback using Large Language Models (LLMs).
+An AI-powered resume analysis and job description matching application that leverages Large Language Models (LLMs) to generate structured resume insights, identify skill gaps, and provide actionable career recommendations.
 
 ## Features
 
-- PDF resume text extraction
-- AI-powered resume analysis
-- Structured JSON output
-- Candidate skills and education extraction
-- Project and experience extraction
-- Strengths and weaknesses identification
-- Personalized resume improvement suggestions
-- Resume quality scoring
-- Structured data validation using Pydantic
+### Resume Analysis
+- PDF resume text extraction.
+- Candidate information and technical skills extraction.
+- Education, experience, and project analysis.
+- Strengths and weaknesses identification.
+- Resume improvement recommendations.
+- AI-generated resume quality score.
+
+### Job Description Matching
+- Required skills extraction from job descriptions.
+- Matching and missing skills identification.
+- Additional candidate skills analysis.
+- Deterministic skill coverage score calculation.
+- Personalized skill improvement recommendations.
+
+### Technical Features
+- Structured LLM responses using Pydantic.
+- Role–Task–Output–Example–Fallback prompt engineering.
+- Modular and reusable Python architecture.
+- JSON output generation.
+- Environment-based API key management.
 
 ## Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| Python | Core programming language |
+| Python | Core application development |
 | Groq API | LLM inference |
-| GPT-OSS-20B | Resume analysis |
-| OpenAI SDK | LLM API integration |
+| GPT-OSS-20B | Resume analysis and job matching |
+| OpenAI SDK | API communication |
+| Pydantic | Structured output validation |
 | PyMuPDF | PDF text extraction |
-| Pydantic | Data validation |
 | Python-dotenv | Environment variable management |
 | uv | Dependency management |
+| Git & GitHub | Version control |
 
 ## System Architecture
 
 ```mermaid
 flowchart TD
-    A[Resume PDF] --> B[PyMuPDF Text Extraction]
-    B --> C[Prompt Engineering]
-    C --> D[Groq LLM API]
-    D --> E[Structured JSON Response]
-    E --> F[Pydantic Validation]
-    F --> G[Resume Analysis]
-```
-
-## Installation and Usage
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/AI-Resume-Intelligence.git
-cd AI-Resume-Intelligence
-```
-
-### 2. Install dependencies
-
-```bash
-uv sync
-```
-
-### 3. Configure environment variables
-
-Create a `.env` file using `.env.example` as a reference.
-
-```env
-GROQ_API_KEY=your_api_key_here
-```
-
-### 4. Add a resume
-
-Place a sample PDF named `resume.pdf` in the project directory.
-
-### 5. Run the application
-
-```bash
-uv run ResumeParser.py
-```
-
-## Future Enhancements
-
-- [ ] Resume and job description matching
-- [ ] ATS-style keyword analysis
-- [ ] Missing skills identification
-- [ ] Semantic matching using embeddings
-- [ ] Qdrant vector database integration
-- [ ] FastAPI backend
-- [ ] React frontend
-- [ ] Application deployment
-
-## Privacy and Limitations
-
-Resume text is processed using an external LLM API. Use synthetic or authorized resumes for testing. API keys and private resume files are excluded from version control.
-
-The resume quality score is an AI-generated assessment, not a certified ATS score or hiring decision.
-
-## Project Status
-
-Currently under active development as part of my AI Engineering learning journey.
+    A[Resume PDF] --> B[PDF Text Extractor]
+    C[Job Description] --> D[Job Matcher]
+    B --> E[Resume Analyzer]
+    B --> D
+    F[Prompt Engineering] --> E
+    F --> D
+    E --> G[Groq LLM]
+    D --> G
+    G --> H[Pydantic Validation]
+    H --> I[Resume Analysis]
+    H --> J[Job Matching]
+    J --> K[Skill Coverage Calculation]
+    I --> L[resume_analysis
