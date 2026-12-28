@@ -1,0 +1,25 @@
+Job Title: AI Engineer Intern
+
+Required Skills:
+- Python
+- Machine Learning
+- FastAPI
+- SQL
+- REST APIs
+- Git
+
+Preferred Skills:
+- Docker
+- LangChain
+- Qdrant
+- Computer Vision
+
+Responsibilities:
+- Develop AI-powered applications.
+- Integrate Large Language Models.
+- Build and maintain backend APIs.
+- Work with structured and unstructured data.
+
+Eligibility:
+- Pursuing B.Tech in Computer Science
+  or a related field.
