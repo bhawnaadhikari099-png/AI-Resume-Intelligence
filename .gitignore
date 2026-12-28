@@ -1,0 +1,18 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+# API keys and secrets
+.env
+.env.*
+!.env.example
+# Virtual environments
+.venv
+# Private resume files
+*.pdf
+
+# Generated analysis
+resume_analysis.json
