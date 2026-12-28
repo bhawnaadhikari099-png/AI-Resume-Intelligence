@@ -40,20 +40,15 @@ An AI-powered resume analysis and job description matching application that leve
 | uv | Dependency management |
 | Git & GitHub | Version control |
 
+
 ## System Architecture
 
 ```mermaid
-flowchart TD
-    A[Resume PDF] --> B[PDF Text Extractor]
-    C[Job Description] --> D[Job Matcher]
-    B --> E[Resume Analyzer]
-    B --> D
-    F[Prompt Engineering] --> E
-    F --> D
-    E --> G[Groq LLM]
-    D --> G
-    G --> H[Pydantic Validation]
-    H --> I[Resume Analysis]
-    H --> J[Job Matching]
-    J --> K[Skill Coverage Calculation]
-    I --> L[resume_analysis
+graph TD
+    A["Resume PDF"] --> B["Text Extraction"]
+    B --> C["Resume Analysis"]
+    B --> D["Job Matching"]
+    E["Job Description"] --> D
+    C --> F["Resume Analysis JSON"]
+    D --> G["Job Matching JSON"]
+```
